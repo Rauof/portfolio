@@ -215,6 +215,7 @@ class _HomePageState extends State<HomePage> {
                           child: ListView.builder(
                             scrollDirection: Axis.horizontal,
                             itemCount: filters.length,
+                            padding: EdgeInsets.fromLTRB(2, 0, 6, 0),
                             itemBuilder: (context, index) {
                               final filter = filters[index];
                               final isSelected = filter == selectedFilter;
@@ -225,15 +226,7 @@ class _HomePageState extends State<HomePage> {
                                   vertical: 10,
                                 ),
                                 child: ChoiceChip(
-                                  label: Padding(
-                                    padding: const EdgeInsets.fromLTRB(
-                                      2,
-                                      0,
-                                      2,
-                                      0,
-                                    ),
-                                    child: Text(filter),
-                                  ),
+                                  label: Text(filter),
                                   selected: isSelected,
                                   onSelected: (_) {
                                     setState(() {
