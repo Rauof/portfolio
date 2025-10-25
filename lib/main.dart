@@ -201,7 +201,6 @@ class _HomePageState extends State<HomePage> {
                     title: 'Projects',
                     child: const ProjectsSection(),
                   ),*/
-
                   // Projects
                   _SectionContainer(
                     key: projectsKey,
