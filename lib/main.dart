@@ -39,33 +39,6 @@ class _HomePageState extends State<HomePage> {
   final GlobalKey projectsKey = GlobalKey();
   final GlobalKey skillsKey = GlobalKey();
   final GlobalKey contactKey = GlobalKey();
-  String selectedFilter = 'الكل';
-
-  final List<Map<String, String>> projects = [
-    {
-      'title': 'ZaatariCamp App',
-      'category': 'Java',
-      'description':
-          'Free Services App with Firebase backend; Users can find any announcements they are looking for.',
-      'imgUrl':
-          'https://i.ibb.co/MDVT9yvj/331511187-847492109681459-3937277576538818084-n.jpg',
-      'url': 'https://github.com/Rauof/ZaatariNow',
-    },
-    {
-      'title': 'Portfolio Website',
-      'category': 'Flutter',
-      'description':
-          'Responsive portfolio built with Flutter Web and hosted on Firebase Hosting.',
-      'imgUrl': 'https://picsum.photos/seed/p3/600/400',
-      'url': 'https://github.com/Rauof/portfolio',
-    },
-  ];
-
-  final List<String> filters = ['الكل', 'Flutter', 'Java'];
-
-  List<Map<String, String>> get filteredProjects => selectedFilter == 'الكل'
-      ? projects
-      : projects.where((p) => p['category'] == selectedFilter).toList();
 
   Future<void> _scrollTo(GlobalKey key) async {
     // Delay for layout
@@ -194,133 +167,10 @@ class _HomePageState extends State<HomePage> {
                   ),
 
                   const SizedBox(height: 30),
-
-                  // Projects
-                  /*_SectionContainer(
-                    key: projectsKey,
-                    title: 'Projects',
-                    child: const ProjectsSection(),
-                  ),*/
-                  // Projects
                   _SectionContainer(
                     key: projectsKey,
                     title: 'Projects',
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // ✅ شريط الفلاتر
-                        SizedBox(
-                          height: 60,
-                          child: ListView.builder(
-                            scrollDirection: Axis.horizontal,
-                            itemCount: filters.length,
-                            padding: EdgeInsets.fromLTRB(2, 0, 6, 0),
-                            itemBuilder: (context, index) {
-                              final filter = filters[index];
-                              final isSelected = filter == selectedFilter;
-
-                              return Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 8.0,
-                                  vertical: 10,
-                                ),
-                                child: ChoiceChip(
-                                  label: Text(filter),
-                                  selected: isSelected,
-                                  onSelected: (_) {
-                                    setState(() {
-                                      selectedFilter = filter;
-                                    });
-                                  },
-                                  selectedColor: Colors.indigo,
-                                  labelStyle: TextStyle(
-                                    color: isSelected
-                                        ? Colors.white
-                                        : Colors.black,
-                                  ),
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-
-                        const SizedBox(height: 20),
-
-                        // ✅ شبكة المشاريع
-                        GridView.builder(
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          padding: const EdgeInsets.all(8),
-                          gridDelegate:
-                              SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount:
-                                    MediaQuery.of(context).size.width > 800
-                                    ? 3
-                                    : 2,
-                                crossAxisSpacing: 10,
-                                mainAxisSpacing: 10,
-                                childAspectRatio: 1.2,
-                              ),
-                          itemCount: filteredProjects.length,
-                          itemBuilder: (context, index) {
-                            final project = filteredProjects[index];
-                            return Card(
-                              elevation: 6,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(12),
-                              ),
-                              child: InkWell(
-                                onTap: () => _openUrl(project['url']!),
-                                borderRadius: BorderRadius.circular(12),
-                                child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: [
-                                    // Image
-                                    Expanded(
-                                      child: ClipRRect(
-                                        borderRadius:
-                                            const BorderRadius.vertical(
-                                              top: Radius.circular(12),
-                                            ),
-                                        child: Image.network(
-                                          project['imgUrl']!,
-                                          fit: BoxFit.cover,
-                                        ),
-                                      ),
-                                    ),
-                                    Padding(
-                                      padding: const EdgeInsets.all(12.0),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            project['title']!,
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .titleMedium
-                                                ?.copyWith(
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                          ),
-                                          const SizedBox(height: 6),
-                                          Text(
-                                            project['description']!,
-                                            maxLines: 2,
-                                            overflow: TextOverflow.ellipsis,
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            );
-                          },
-                        ),
-                      ],
-                    ),
+                    child: const Projects(),
                   ),
 
                   const SizedBox(height: 30),
@@ -356,6 +206,148 @@ class _HomePageState extends State<HomePage> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/* ---------- Projects ---------- */
+class Projects extends StatefulWidget {
+  const Projects({super.key});
+  @override
+  State<Projects> createState() => _ProjectsState();
+}
+
+class _ProjectsState extends State<Projects> {
+  int index = 0;
+  String selectedFilter = 'الكل';
+  final List<Map<String, String>> projects = [
+    {
+      'title': 'ZaatariCamp App',
+      'category': 'Java',
+      'description':
+          'Free Services App with Firebase backend; Users can find any announcements they are looking for.',
+      'imgUrl':
+          'https://i.ibb.co/MDVT9yvj/331511187-847492109681459-3937277576538818084-n.jpg',
+      'url': 'https://github.com/Rauof/ZaatariNow',
+    },
+    {
+      'title': 'Portfolio Website',
+      'category': 'Flutter',
+      'description':
+          'Responsive portfolio built with Flutter Web and hosted on Firebase Hosting.',
+      'imgUrl': 'https://i.ibb.co/fVvwyghQ/a.png',
+      'url': 'https://github.com/Rauof/portfolio',
+    },
+  ];
+
+  final List<String> filters = ['الكل', 'Flutter', 'Java'];
+
+  List<Map<String, String>> get filteredProjects => selectedFilter == 'الكل'
+      ? projects
+      : projects.where((p) => p['category'] == selectedFilter).toList();
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // ✅ شريط الفلاتر
+        SizedBox(
+          height: 60,
+          child: ListView.builder(
+            scrollDirection: Axis.horizontal,
+            itemCount: filters.length,
+            padding: EdgeInsets.fromLTRB(2, 0, 6, 0),
+            itemBuilder: (context, index) {
+              final filter = filters[index];
+              final isSelected = filter == selectedFilter;
+
+              return Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 8.0,
+                  vertical: 10,
+                ),
+                child: ChoiceChip(
+                  label: Text(filter),
+                  selected: isSelected,
+                  onSelected: (_) {
+                    setState(() {
+                      selectedFilter = filter;
+                    });
+                  },
+                  selectedColor: Colors.indigo,
+                  labelStyle: TextStyle(
+                    color: isSelected ? Colors.white : Colors.black,
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+
+        const SizedBox(height: 20),
+
+        // ✅ شبكة المشاريع
+        GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          padding: const EdgeInsets.all(8),
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: MediaQuery.of(context).size.width > 800 ? 3 : 1,
+            crossAxisSpacing: 10,
+            mainAxisSpacing: 10,
+            childAspectRatio: 0.9,
+          ),
+          itemCount: filteredProjects.length,
+          itemBuilder: (context, index) {
+            final project = filteredProjects[index];
+            return Card(
+              elevation: 6,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: GestureDetector(
+                onTap: () => _openUrl(project['url']!),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Flexible(
+                      fit: FlexFit.loose,
+                      child: ClipRRect(
+                        borderRadius: const BorderRadius.vertical(
+                          top: Radius.circular(12),
+                        ),
+                        child: Image.network(
+                          project['imgUrl']!,
+                          fit: BoxFit.cover,
+                        ),
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.all(12.0),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            project['title']!,
+                            style: Theme.of(context).textTheme.titleMedium
+                                ?.copyWith(fontWeight: FontWeight.bold),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            project['description']!,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            );
+          },
+        ),
+      ],
     );
   }
 }
@@ -500,10 +492,13 @@ class ContactSection extends StatelessWidget {
 
   final String email = 'abdulrauofalkilani@hotmail.com';
   final String phone = '+962799359826';
-  Future<void> _callNumber() async {
-    final Uri phoneUri = Uri(scheme: 'tel:', path: phone);
-    if (await canLaunchUrl(phoneUri)) {
-      await launchUrl(phoneUri);
+
+  Future<void> _makePhoneCall() async {
+    final Uri launchUri = Uri(scheme: 'tel', path: phone);
+    if (await canLaunchUrl(launchUri)) {
+      await launchUrl(launchUri);
+    } else {
+      throw 'Could not launch $phone';
     }
   }
 
@@ -517,7 +512,7 @@ class ContactSection extends StatelessWidget {
           child: Text('Email: $email'),
         ),
         const SizedBox(height: 6),
-        TextButton(onPressed: _callNumber, child: Text('Phone: $phone')),
+        TextButton(onPressed: _makePhoneCall, child: Text('Phone: $phone')),
         const SizedBox(height: 12),
         Row(
           children: [
@@ -573,4 +568,13 @@ String? _encodeQueryParameters(Map<String, String> params) {
         (e) => '${Uri.encodeComponent(e.key)}=${Uri.encodeComponent(e.value)}',
       )
       .join('&');
+}
+
+Future<void> _makePhoneCall(String phoneNumber) async {
+  final Uri launchUri = Uri(scheme: 'tel', path: phoneNumber);
+  if (await canLaunchUrl(launchUri)) {
+    await launchUrl(launchUri);
+  } else {
+    throw 'Could not launch $phoneNumber';
+  }
 }
